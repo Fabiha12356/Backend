@@ -4,39 +4,35 @@ const app = express()
 const port = 8000
 
 
+
+
+
 console.log("hello")
 
 app.use(express.json())
 
 
-app.get('/', (req, res) => {
-  res.send('Hello World!')
-})
+const middleware1 = (req,res,next)=>{
+ console.log("middle first")
+ next()
+}
 
-app.get('/user', (req, res) => {
-  res.send('Hello Users')
-})
 
-app.get('/clients', (req, res) => {
-  res.send('Hello Clients')
-})
-app.get('/fabiha', (req, res) => {
-  res.send('Hello Fabiha')
-})
-app.get('/miss', (req, res) => {
-  res.send('Hello Muhatrma')
-})
 
-app.post('/user', (req, res) => {
+//Get:-
+app.get('/fabiha', middleware1,(req, res) => {
+   
+    console.log("hehehe")
 
-    console.log(req.body)
-
-    res.send("Data received successfully!")
+    res.status(200).json({
+        message : "successfully"
+    })
 
 })
 
 
-app.post('/fabiha', (req, res) => {
+//Post:-
+app.post('/fabiha', middleware1, (req, res) => {
 
     console.log("HELLO FABIHA")
 
@@ -46,9 +42,9 @@ app.post('/fabiha', (req, res) => {
 
 })
 console.log("Before listen")
-
-
 console.log("PUT ROUTE REGISTERED")
+
+//Put:-
 
 app.put('/fabiha', (req, res) => {
     console.log("PUT REQUEST RECEIVED")
@@ -57,6 +53,9 @@ app.put('/fabiha', (req, res) => {
 
     res.send("why not")
 })
+
+
+
 
 
 app.listen(port, () => {
