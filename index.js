@@ -1,78 +1,6 @@
 import express from 'express'
-import mongoose from 'mongoose'
-import dotenv from "dotenv"
-
-import fs from 'fs';
-
-dotenv.config();
-
-
 const app = express()
 const port = 8000
-
-
-fs.writeFile('message.txt', 'Hello! I am learning Node.js', (err) => {
-    if (err) {
-        console.log(err);
-    } else {
-        console.log('File created successfully!');
-    }
-});
-
-fs.writeFile('hello.text', "hello" , (err)=>{
-if(err){
-    console.log(err)
-}else{
-    console.log("hello created!")
-}
-})
-
-fs.readFile('message.txt', 'utf8', (err,data)=>{
-    if(data){
-        console.log(data)
-    }else{
-        console.log(err)
-    }
-})
-
-fs.writeFile('hello.text' , 'hello Miss fabiha' , (err,data)=>{
-     if(data){
-        console.log(data)
-    }else{
-        console.log(err)
-    }
-})
-
-
-fs.writeFile('randam.text','random',(err)=>{
-    if(err){
-        console.log("err")
-    }else{
-        console.log("created successfully")
-    }
-})
-
-fs.unlink('randam.text',(err)=>{
-     if(err){
-        console.log(err);
-    }else{
-        console.log("deleted successfully!");
-    }
-});
-
-
-
-
-mongoose.connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log('MongoDB Connected Successfully!')
-  })
-  .catch((error) => {
-    console.log('MongoDB Connection Failed:', error)
-  })
-
-
-
 
 
 console.log("hello")
@@ -102,24 +30,24 @@ app.get('/fabiha', middleware1,(req, res) => {
 //Post:-
 app.post('/fabiha', middleware1, (req, res) => {
 
-    console.log("HELLO FABIHA")
-
     console.log(req.body)
 
-    res.send("Data received!")
+    res.status(201).json({
+        message : "Data Created Successfuly"
+    })
 
 })
-console.log("Before listen")
-console.log("PUT ROUTE REGISTERED")
+
 
 //Put:-
 
-app.put('/fabiha', (req, res) => {
-    console.log("PUT REQUEST RECEIVED")
+app.put('/fabiha/:indexNo', (req, res) => {
+    
+    console.log(req.params.indexNo)
+    res.json({
+        message : "Updata Successfully!"
+    })
 
-    console.log(req.body)
-
-    res.send("why not")
 })
 
 
@@ -134,6 +62,3 @@ setInterval(() => {
     console.log("Server is still running...")
 }, 5000)
 
-
-console.log("after listen!")
-console.log("okkkk");
