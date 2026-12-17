@@ -1,4 +1,6 @@
 import express from 'express'
+import dta from './config/db.mjs'
+import Users from './config/Schemas/Schema'
 const app = express()
 const port = 8000
 
@@ -70,8 +72,8 @@ res.json({
     })
 })
 
-
-
+//mongoodb connection:-
+dta()
 
 
 app.listen(port, () => {
