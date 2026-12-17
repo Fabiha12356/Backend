@@ -1,7 +1,7 @@
 import mongoose from "mongoose";
 
 
-const UsersSchema = new Schema({
+const UsersSchema = new mongoose.Schema({
  name : String,
  course : String,
  age : Number

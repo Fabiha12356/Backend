@@ -1,6 +1,6 @@
 import express from 'express'
 import dta from './config/db.mjs'
-import Users from './config/Schemas/Schema'
+import Users from './config/Schemas/Schema.mjs'
 const app = express()
 const port = 8000
 
@@ -18,29 +18,36 @@ const middleware1 = (req,res,next)=>{
 let fruits = ["apple","mango","banana"]
 
 //Get:-
-app.get('/fabiha', middleware1,(req, res) => {
+app.get('/fabiha', middleware1, async(req, res) => {
    
-    console.log("hehehe")
+    const users = await Users.find({})
+    console.log(users)
 
     res.status(200).json({
-        message : "successfully",
-        fruit :  fruits
+        message : " Read Successfully",
+        user : users
     })
 
 })
 
 
 //Post:-
-app.post('/fabiha', middleware1, (req, res) => {
+app.post('/fabiha', middleware1, async(req, res) => {
 
-    console.log(req.body.fruits)
-    console.log(req.body.fruits1)
+    // console.log(req.body.fruits)
+    // console.log(req.body.fruits1)
+    // fruits.push(req.body.fruits , req.body.fruits1)
 
-    fruits.push(req.body.fruits , req.body.fruits1)
+    const{userName , userCourse , userAge} = req.body
+      const users = await Users.create({
+        name :  userName,
+        course : userCourse,
+        age : userAge
+      })
 
     res.status(201).json({
         message : "Data Created Successfuly",
-        fruit : fruits
+        users,
     })
 
 })
@@ -48,27 +55,33 @@ app.post('/fabiha', middleware1, (req, res) => {
 
 //Put:-
 
-app.put('/fabiha/:indexNo', (req, res) => {
+app.put('/fabiha', async(req, res) => {
     
-    console.log(req.params.indexNo)
-    console.log(req.body)
+    const {userName,userCourse} = req.body
 
-
-    fruits[req.params.indexNo] = req.body.fruit
+    const users = await Users.updateMany(
+            { age : 16 },
+        { $set: { course: userCourse } }
+    )
+console.log(users)
+    
     res.json({
         message : "Updata Successfully!",
-      fruit : fruits
+       users
     })
 
 })
 
-app.delete('/fabiha/:indexNo' , (req,res)=>{
+app.delete('/fabiha' , async(req,res)=>{
 
-fruits.splice(req.params.indexNo,1)
 
+const users = await Users.deleteMany({
+    course : 'web'
+})
+console.log(users)
 res.json({
         message : "Delete Successfully!",
-      fruit : fruits
+        users
     })
 })
 
