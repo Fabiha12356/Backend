@@ -14,6 +14,13 @@ const middleware1 = (req,res,next)=>{
  console.log("middle first")
  next()
 }
+console.log("hello")
+console.log("hello")
+console.log("hello")
+console.log("hello")
+console.log("hello")
+console.log("hello")
+console.log("hello")
 
 let fruits = ["apple","mango","banana"]
 
