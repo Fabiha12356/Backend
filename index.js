@@ -34,10 +34,6 @@ app.get('/fabiha', middleware1, async(req, res) => {
 //Post:-
 app.post('/fabiha', middleware1, async(req, res) => {
 
-    // console.log(req.body.fruits)
-    // console.log(req.body.fruits1)
-    // fruits.push(req.body.fruits , req.body.fruits1)
-
     const{userName , userCourse , userAge} = req.body
       const users = await Users.create({
         name :  userName,
